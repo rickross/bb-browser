@@ -31,6 +31,7 @@ import { siteCommand } from "./commands/site.js";
 import { shutdownCommand, startCommand, statusCommand } from "./commands/daemon.js";
 import { getDaemonPath } from "./daemon-manager.js";
 import { setJqExpression } from "./client.js";
+import { fileURLToPath } from "node:url";
 
 declare const __BB_BROWSER_VERSION__: string;
 
@@ -305,6 +306,14 @@ async function main(): Promise<void> {
 
   if (parsed.flags.version) {
     console.log(VERSION);
+    return;
+  }
+
+  if (process.argv.includes("--mcp")) {
+    const mcpPath = fileURLToPath(new URL("./mcp.js", import.meta.url));
+    const { spawn } = await import("node:child_process");
+    const child = spawn(process.execPath, [mcpPath], { stdio: "inherit" });
+    child.on("exit", (code) => process.exit(code ?? 0));
     return;
   }
 

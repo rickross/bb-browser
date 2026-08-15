@@ -1,14 +1,17 @@
 {
-  "name": "bb-browser",
-  "version": "0.14.2",
-  "description": "Your browser is the API. CLI for AI agents to control Chrome with your login state.",
+  "name": "@rickross/bb-browser",
+  "version": "0.14.2-mcp.2",
+  "description": "Your browser is the API. CLI for AI agents to control Chrome with your login state. Fork of epiral/bb-browser with MCP server support restored.",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
-    "bb-browser": "./dist/cli.js",
-    "bb-browser-daemon": "./dist/daemon.js",
-    "bb-browser-mcp": "./dist/mcp.js"
+    "bb-browser": "dist/cli.js",
+    "bb-browser-daemon": "dist/daemon.js",
+    "bb-browser-mcp": "dist/mcp.js"
   },
-  "main": "./dist/cli.js",
+  "main": "dist/cli.js",
   "files": [
     "dist",
     "web",
@@ -42,12 +45,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/epiral/bb-browser.git"
+    "url": "git+https://github.com/rickross/bb-browser.git"
   },
   "bugs": {
-    "url": "https://github.com/epiral/bb-browser/issues"
+    "url": "https://github.com/rickross/bb-browser/issues"
   },
-  "homepage": "https://github.com/epiral/bb-browser#readme",
+  "homepage": "https://github.com/rickross/bb-browser#readme",
   "engines": {
     "node": ">=18.0.0"
   },

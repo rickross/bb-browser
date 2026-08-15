@@ -310,11 +310,20 @@ async function main(): Promise<void> {
   }
 
   if (process.argv.includes("--mcp")) {
+    // Run the MCP stdio server in-process rather than spawning it as a
+    // detached child. A spawn-and-exit approach leaves an MCP client's
+    // spawned process (this one) exiting immediately once the child is
+    // launched, which real MCP clients interpret as a dead connection
+    // ("Connection closed") even though an orphaned grandchild may still
+    // be alive holding the inherited stdio fds. Importing mcp.js directly
+    // makes this process itself the MCP server, so stdio ownership never
+    // changes hands. mcp.js self-starts (connects StdioServerTransport) on
+    // import, and its stdin listener keeps the event loop alive — we just
+    // need to make sure main()'s own promise never resolves, since the
+    // bottom of this file does `main().then(() => process.exit(0))`.
     const mcpPath = fileURLToPath(new URL("./mcp.js", import.meta.url));
-    const { spawn } = await import("node:child_process");
-    const child = spawn(process.execPath, [mcpPath], { stdio: "inherit" });
-    child.on("exit", (code) => process.exit(code ?? 0));
-    return;
+    await import(mcpPath);
+    return new Promise<void>(() => {});
   }
 
   if (!parsed.command) {
